@@ -65,4 +65,10 @@ describe('GPU texture flags', () => {
             '-y',
         ]);
     });
+
+    it('should turn BC7 RDO off with perceptual unless rdo is set', () => {
+        expect(bc7Args({ perceptual: true })).toEqual(['-hr32', '-o', '-q', '-s']);
+        expect(bc7Args({ perceptual: false })).toEqual(['-hr32', '-o', '-q', '-z0.1', '-zc8192']);
+        expect(bc7Args({ perceptual: true, rdo: 1 })).toEqual(['-hr32', '-o', '-q', '-z1', '-zc8192', '-s']);
+    });
 });

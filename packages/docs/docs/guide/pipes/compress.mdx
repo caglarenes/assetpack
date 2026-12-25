@@ -74,9 +74,9 @@ compress({
 
 | Option     | Type              | Description |
 | ---------- | ----------------- | ----------- |
-| quality    | `0` to `6`        | Encoder quality, from fastest to highest (`-u`). <br /> Defaults to `6`. |
-| rdo        | `number \| false` | RDO lambda: lower is higher quality and larger compressed files, try 0.1 to 4 (`-z`). `false` turns RDO off. <br /> Defaults to `0.1`. |
-| perceptual | `boolean`         | Use perceptual colour metrics instead of linear RGB (`-s`). |
+| quality    | `0` to `6`        | Encoder quality, from fastest to highest (`-u`). On Apple Silicon, `5` and `6` are the same as `4`. <br /> Defaults to `6`. |
+| rdo        | `number \| false` | RDO lambda: lower is higher quality and larger compressed files, try 0.1 to 4 (`-z`). `false` turns RDO off. <br /> Defaults to `0.1`, or `false` with `perceptual`. |
+| perceptual | `boolean`         | Use perceptual colour metrics instead of linear RGB (`-s`). bc7enc ignores this while RDO is on, so it turns RDO off unless `rdo` is set. |
 | options    | `string[]`        | More bc7enc flags. Run `bc7enc` without arguments to list them. |
 
 ### ASTC options

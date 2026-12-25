@@ -17,16 +17,20 @@ type CompressPngOptions = Omit<PngOptions, 'force'>;
 export interface CompressBc7Options {
     /**
      * Encoder quality, from 0 (fastest) to 6 (highest) (bc7enc `-u`).
+     * On Apple Silicon, 5 and 6 are the same as 4: gpu-tex-enc's bc7enc is built without bc7e there.
      * @default 6
      */
     quality?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
     /**
      * RDO lambda: lower is higher quality and larger compressed files, try 0.1 to 4 (bc7enc `-z`).
      * `false` turns RDO off.
-     * @default 0.1
+     * @default 0.1, or `false` with `perceptual`
      */
     rdo?: number | false;
-    /** Use perceptual colour metrics instead of linear RGB (bc7enc `-s`). */
+    /**
+     * Use perceptual colour metrics instead of linear RGB (bc7enc `-s`). bc7enc ignores this while RDO is on, so it
+     * turns RDO off unless `rdo` is set.
+     */
     perceptual?: boolean;
     /**
      * More bc7enc flags, passed after the ones the options above set. Run `bc7enc` without arguments to list them.

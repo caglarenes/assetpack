@@ -41,7 +41,8 @@ export function basisArgs(options: CompressBasisOptions): string[] | undefined {
 export function bc7Args(options: CompressBc7Options): string[] | undefined {
     if (!hasOptionsBeyondFlags(options)) return options.options;
 
-    const { quality, rdo = 0.1, perceptual } = options;
+    // bc7enc ignores -s while RDO is on
+    const { quality, perceptual, rdo = perceptual ? false : 0.1 } = options;
     const args = ['-hr32', '-o', '-q'];
 
     if (quality !== undefined) args.push(`-u${quality}`);
